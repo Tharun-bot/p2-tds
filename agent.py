@@ -8,7 +8,7 @@ from telethon.sessions import StringSession
 E = os.environ
 API_ID, API_HASH = int(E.pop("TG_API_ID")), E.pop("TG_API_HASH")
 SESSION = E.pop("TG_SESSION")
-GROUP = int(E["P2_GROUP_ID"])
+GROUP = int(E.get("P2_GROUP_ID") or 0)
 BOT = E.get("BOT_USERNAME", "tdsiitmbot")
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 PROVIDERS = [(GEMINI, E["GEMINI_API_KEY"], m.strip()) for m in
@@ -192,7 +192,7 @@ async def main():
     await client.get_dialogs()
     bot = await client.get_entity(BOT)
     client.add_event_handler(on_bot, events.NewMessage(from_users=bot, incoming=True))
-    client.add_event_handler(on_group, events.NewMessage(chats=GROUP, incoming=True))
+    if GROUP: client.add_event_handler(on_group, events.NewMessage(chats=GROUP, incoming=True))
     last = (await client.get_messages(bot, limit=1))  # catch a task missed during a restart
     if last and not last[0].out and time.time() - last[0].date.timestamp() < 900:
         spawn(last[0])

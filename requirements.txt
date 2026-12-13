@@ -1,0 +1,9 @@
+telethon
+httpx
+requests
+numpy
+pandas
+pillow
+beautifulsoup4
+cryptography
+pyyaml
